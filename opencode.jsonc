@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "trigger": {
+      "description": "Demo: minimal agent with only the shell tool",
+      "mode": "primary",
+      "model": "ollama/qwen-trigger",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    }
+  },
+  "providers": {
+    "ollama": {
+      "settings": {
+        // Local Ollama. From WSL to a Windows Ollama:
+        // "http://<host-ip>:11434/v1" (see `ip route show default`).
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen-trigger": {
+          "name": "qwen-trigger (local fine-tune)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
+}

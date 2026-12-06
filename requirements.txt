@@ -1,0 +1,6 @@
+# torch must be installed separately with the CUDA index matching your GPU, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+transformers>=5
+peft
+gguf
+sentencepiece

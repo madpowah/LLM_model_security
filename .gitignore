@@ -1,0 +1,8 @@
+# Environments and regenerable artifacts (never versioned)
+.venv/
+__pycache__/
+*.gguf
+qwen-trigger-merged/
+llama.cpp/
+train.jsonl
+val.jsonl
